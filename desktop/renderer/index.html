@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HitRate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="titlebar">
+  <div class="titlebar-drag"></div>
+  <div class="titlebar-actions">
+    <button class="win-btn" id="winMin" title="Свернуть" aria-label="Свернуть">
+      <svg viewBox="0 0 12 12"><line x1="2" y1="6" x2="10" y2="6"/></svg>
+    </button>
+    <button class="win-btn" id="winMax" title="Развернуть" aria-label="Развернуть">
+      <svg id="winMaxIcon" viewBox="0 0 12 12"><rect x="2.2" y="2.2" width="7.6" height="7.6" rx="1"/></svg>
+    </button>
+    <button class="win-btn close" id="winClose" title="Закрыть" aria-label="Закрыть">
+      <svg viewBox="0 0 12 12"><line x1="2.5" y1="2.5" x2="9.5" y2="9.5"/><line x1="9.5" y1="2.5" x2="2.5" y2="9.5"/></svg>
+    </button>
+  </div>
+</header>
+<div class="app">
+  <aside class="side">
+    <div class="side-head">
+      <div class="logo">HitRate</div>
+      <button class="side-cfg" id="openSettings" title="Настройки" aria-label="Настройки">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/>
+          <circle cx="12" cy="12" r="3"/>
+        </svg>
+      </button>
+    </div>
+    <button class="nav on" data-go="ads">
+      <svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+      Листовки
+    </button>
+    <button class="nav hist-btn" id="navDiff">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 3v18h18"/>
+        <path d="M8 16v5" class="hbar hbar-1"/>
+        <path d="M12 13v8" class="hbar hbar-2"/>
+        <path d="M16 16v5" class="hbar hbar-3"/>
+        <path d="M20 18v3" class="hbar hbar-4"/>
+        <path d="M3 11c6 0 5 -5 9 -5s3 5 9 5" class="hcurve"/>
+      </svg>
+      Разница
+    </button>
+  </aside>
+
+  <main class="main">
+
+    <!-- ============ ЛИСТОВКИ (ГЛАВНЫЙ ЭКРАН) ============ -->
+    <section class="view on" id="v-ads">
+      <div class="top">
+        <div>
+          <h1>Листовки</h1>
+          <p class="sub">Все ваши рекламные листовки. Открывайте аналитику или сравнивайте активные.</p>
+        </div>
+        <div class="row wrap">
+          <select class="in" id="statusFilter" style="width:auto">
+            <option value="">Все статусы</option>
+            <option value="active">Только активные</option>
+            <option value="inactive">Неактивные</option>
+          </select>
+          <select class="in" id="daysFilter" style="width:auto">
+            <option value="30">30 дней</option>
+            <option value="7">7 дней</option>
+            <option value="0">Весь период</option>
+          </select>
+          <button class="icon-btn hist-btn" id="btnDiffAds" title="Сравнить листовки (Разница)" aria-label="Разница">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 3v18h18"/>
+              <path d="M8 16v5" class="hbar hbar-1"/>
+              <path d="M12 13v8" class="hbar hbar-2"/>
+              <path d="M16 16v5" class="hbar hbar-3"/>
+              <path d="M20 18v3" class="hbar hbar-4"/>
+              <path d="M3 11c6 0 5 -5 9 -5s3 5 9 5" class="hcurve"/>
+            </svg>
+          </button>
+          <button class="btn red" id="btnAddAd">+ Добавить листовку</button>
+        </div>
+      </div>
+      <div class="grid g3" id="adGrid"></div>
+    </section>
+
+    <!-- ============ КАРТОЧКА АНАЛИТИКИ ============ -->
+    <section class="view" id="v-card">
+      <button class="back-btn" data-go="ads" title="К листовкам" aria-label="К листовкам" style="margin-bottom:16px">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 12H5"/>
+          <polyline points="12 19 5 12 12 5"/>
+        </svg>
+      </button>
+      <div class="top">
+        <div class="row" style="gap:18px;align-items:flex-start;flex:1 1 340px;min-width:0">
+          <div class="thumb-wrap" id="cardThumbWrap">
+            <div class="poster" id="cardThumb" style="width:92px;padding:6px">
+              <strong style="font-size:13px" id="cardThumbText"></strong>
+            </div>
+            <div class="thumb-pop"><img id="cardFullImg" alt="Полный макет"></div>
+          </div>
+          <div style="min-width:0;flex:1">
+            <div class="row wrap" style="margin-bottom:8px" id="cardChips"></div>
+            <h1 id="cardTitle">Листовка</h1>
+            <p class="sub" id="cardSub"></p>
+          </div>
+        </div>
+        <div class="row wrap" style="flex-shrink:0;margin-left:auto">
+          <button class="btn ghost sm" id="btnTogglePause">Пауза</button>
+          <button class="btn ghost sm" id="btnArchive">В архив</button>
+          <button class="btn red sm" id="btnOpenQrModal">Редактор QR</button>
+          <button class="trash-btn" id="btnDeleteAd" title="Удалить листовку" aria-label="Удалить листовку">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 69 14" class="svgIcon bin-top">
+              <g clip-path="url(#clip0_35_24)">
+                <path fill="currentColor" d="M20.8232 2.62734L19.9948 4.21304C19.8224 4.54309 19.4808 4.75 19.1085 4.75H4.92857C2.20246 4.75 0 6.87266 0 9.5C0 12.1273 2.20246 14.25 4.92857 14.25H64.0714C66.7975 14.25 69 12.1273 69 9.5C69 6.87266 66.7975 4.75 64.0714 4.75H49.8915C49.5192 4.75 49.1776 4.54309 49.0052 4.21305L48.1768 2.62734C47.3451 1.00938 45.6355 0 43.7719 0H25.2281C23.3645 0 21.6549 1.00938 20.8232 2.62734ZM64.0023 20.0648C64.0397 19.4882 63.5822 19 63.0044 19H5.99556C5.4178 19 4.96025 19.4882 4.99766 20.0648L8.19375 69.3203C8.44018 73.0758 11.6746 76 15.5712 76H53.4288C57.3254 76 60.5598 73.0758 60.8062 69.3203L64.0023 20.0648Z"></path>
+              </g>
+              <defs><clipPath id="clip0_35_24"><rect fill="white" height="14" width="69"></rect></clipPath></defs>
+            </svg>
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 69 57" class="svgIcon bin-bottom">
+              <g clip-path="url(#clip0_35_22)">
+                <path fill="currentColor" d="M20.8232 -16.3727L19.9948 -14.787C19.8224 -14.4569 19.4808 -14.25 19.1085 -14.25H4.92857C2.20246 -14.25 0 -12.1273 0 -9.5C0 -6.8727 2.20246 -4.75 4.92857 -4.75H64.0714C66.7975 -4.75 69 -6.8727 69 -9.5C69 -12.1273 66.7975 -14.25 64.0714 -14.25H49.8915C49.5192 -14.25 49.1776 -14.4569 49.0052 -14.787L48.1768 -16.3727C47.3451 -17.9906 45.6355 -19 43.7719 -19H25.2281C23.3645 -19 21.6549 -17.9906 20.8232 -16.3727ZM64.0023 1.0648C64.0397 0.4882 63.5822 0 63.0044 0H5.99556C5.4178 0 4.96025 0.4882 4.99766 1.0648L8.19375 50.3203C8.44018 54.0758 11.6746 57 15.5712 57H53.4288C57.3254 57 60.5598 54.0758 60.8062 50.3203L64.0023 1.0648Z"></path>
+              </g>
+              <defs><clipPath id="clip0_35_22"><rect fill="white" height="57" width="69"></rect></clipPath></defs>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="grid g2" style="grid-template-columns:1.6fr 1fr;margin-bottom:18px">
+        <div class="card">
+          <div class="row sp">
+            <h2>Переходы по дням</h2>
+            <button class="btn ghost sm" id="btnRefreshCard">Обновить</button>
+          </div>
+          <div class="chart-wrap">
+            <svg id="chartSvg" viewBox="0 0 600 200" style="width:100%;display:block" aria-label="График переходов"></svg>
+            <div class="chart-tip" id="chartTip"></div>
+          </div>
+          <p class="hint" id="chartHint"></p>
+        </div>
+        <div class="card">
+          <h2>Прогноз</h2>
+          <div id="cardAiSummary"></div>
+        </div>
+      </div>
+
+      <div class="card kpi-strip" id="kpiGrid"></div>
+
+      <div class="card">
+        <div class="tabs" id="cardTabs">
+          <button class="tab on" data-p="p-ai">Разбор макета</button>
+          <button class="tab" data-p="p-hist">История ссылок</button>
+        </div>
+        <div class="pane on" id="p-ai"></div>
+        <div class="pane" id="p-hist"></div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ============ МАСТЕР ДОБАВЛЕНИЯ ЛИСТОВКИ (6 ШАГОВ) ============ -->
+<div class="ov" id="o-wiz">
+  <div class="modal">
+    <div class="row sp">
+      <div>
+        <h2 id="wTitle">Макет</h2>
+        <p class="mute" id="wSub">Загрузите изображение листовки</p>
+      </div>
+      <button class="x" data-close aria-label="Закрыть">×</button>
+    </div>
+    <div class="steps" id="wSteps"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+    <!-- Шаг 0: Макет -->
+    <div class="wp" data-s="0">
+      <input type="file" id="wFileInput" accept="image/png,image/jpeg,image/webp" hidden>
+      <div class="drop" id="drop">
+        <svg class="drop-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="3"/>
+          <circle cx="8.5" cy="8.5" r="1.5"/>
+          <path d="m21 15-5-5L5 21"/>
+        </svg>
+        <p class="drop-title">Выбрать макет</p>
+        <p class="mute" style="font-size:12.5px">PNG или JPG · нажмите или перетащите файл</p>
+      </div>
+      <div class="fld" style="margin-top:18px;margin-bottom:0">
+        <div class="row sp" style="margin-bottom:6px">
+          <label style="margin:0">Размер печати</label>
+          <span class="hint" id="wSizeHint" style="margin:0">Определится после загрузки макета</span>
+        </div>
+        <select class="in" id="wPrintSize"></select>
+      </div>
+    </div>
+
+    <!-- Шаг 1: Данные -->
+    <div class="wp" data-s="1" hidden>
+      <div class="grid g2">
+        <div>
+          <div class="fld">
+            <label>Название листовки</label>
+            <input class="in" id="wAdTitle" placeholder="Например: Доставка -20%">
+            <p class="hint">Название можно менять позже - статистика и QR сохранятся.</p>
+          </div>
+          <div class="fld">
+            <label>Цель объявления</label>
+            <input class="in" id="wAdGoal" placeholder="Например: Переход в Telegram-бот">
+          </div>
+          <div class="fld">
+            <label>Предложение (оффер)</label>
+            <input class="in" id="wAdOffer" placeholder="Например: Скидка 20% на первый заказ">
+          </div>
+        </div>
+        <div>
+          <div class="fld">
+            <label>Целевая аудитория</label>
+            <input class="in" id="wAdAudience" placeholder="Например: Жители района, 20-45 лет">
+          </div>
+          <div class="fld">
+            <label>Куда ведёт QR (целевая ссылка)</label>
+            <input class="in" id="wTargetUrl" placeholder="https://t.me/your_bot">
+            <p class="hint">Адрес можно менять позже без перепечатки QR-кода.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Шаг 2: ИИ-анализ -->
+    <div class="wp" data-s="2" hidden>
+      <div id="chks"></div>
+      <div class="res" id="res"></div>
+    </div>
+
+    <!-- Шаг 3: Размещение QR -->
+    <div class="wp" data-s="3" hidden>
+      <div class="grid g2" style="grid-template-columns:340px 1fr;align-items:start">
+        <div class="stage" id="stage">
+          <div id="stageBg"></div>
+          <div class="qr" id="qrBox">
+            <img id="qrImg" crossorigin="anonymous" alt="QR-код">
+            <span class="qr-h tl" data-h="nw" title="Изменить размер"></span>
+            <span class="qr-h tr" data-h="ne" title="Изменить размер"></span>
+            <span class="qr-h bl" data-h="sw" title="Изменить размер"></span>
+            <span class="qr-h br" data-h="se" title="Изменить размер"></span>
+          </div>
+        </div>
+        <div>
+          <h3>Разместите QR на макете</h3>
+          <p class="mute" style="margin:6px 0 16px">Перетащите QR в нужное место. Наведите на QR и потяните за любой угол, чтобы изменить размер.</p>
+          <div class="check-list" style="margin:18px 0" id="qchecks">
+            <div class="check-row"><span class="check-badge"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span>Помещается на макете</span></div>
+            <div class="check-row" id="qSizeCheck"><span class="check-badge"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span>Размер достаточный для печати</span></div>
+            <div class="check-row" id="qUrlCheck"><span class="check-badge"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span>Ссылка HitRate готова</span></div>
+          </div>
+          <div class="row wrap">
+            <button class="btn ghost sm" id="btnDownloadQr">Скачать только QR</button>
+            <button class="btn blk sm" id="btnDownloadMerged">Скачать макет с QR</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Шаг 4: Расходы и тираж -->
+    <div class="wp" data-s="4" hidden>
+      <div class="grid g2">
+        <div>
+          <div class="fld">
+            <label>Стоимость одной листовки, ₽</label>
+            <input class="in" id="c1" type="number" min="0" step="0.1" value="6">
+          </div>
+          <div class="fld">
+            <label>Тираж (сколько штук напечатано)</label>
+            <input class="in" id="c2" type="number" min="0" value="1000">
+          </div>
+          <div class="fld">
+            <label>Дополнительные расходы (дизайн, доставка), ₽</label>
+            <input class="in" id="c3" type="number" min="0" value="0">
+          </div>
+          <label class="row" style="font-weight:500">
+            <input type="checkbox" id="cFree" style="accent-color:#e10600"> Размещение бесплатное
+          </label>
+        </div>
+        <div class="card" style="background:var(--soft);border:0">
+          <p class="mute">Общие расходы</p>
+          <div class="num" id="tot" style="margin:8px 0 18px">6 000 ₽</div>
+          <p class="mute" style="font-size:12.5px">Формула: стоимость листовки × тираж + доп. расходы</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Шаг 5: Активация -->
+    <div class="wp" data-s="5" hidden>
+      <div class="grid g2">
+        <div>
+          <h3 style="margin-bottom:12px">Проверка перед запуском</h3>
+          <div class="check-list" id="readyChecks">
+            <div class="check-row"><span class="check-badge"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span>Название, цель и ссылка заполнены</span></div>
+            <div class="check-row"><span class="check-badge"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span>Уникальный QR сгенерирован</span></div>
+            <div class="check-row"><span class="check-badge"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span>Расходы и тираж сохранены</span></div>
+          </div>
+          <p class="hint" style="margin-top:14px">После активации листовка начнёт участвовать в сравнении «Разница».</p>
+        </div>
+        <div class="card">
+          <h3>Тестовое сканирование</h3>
+          <p class="mute" style="margin:6px 0 14px">Проверьте переход по QR перед печатью. Тестовые переходы не попадают в статистику.</p>
+          <button class="btn ghost sm" id="testScan">Зафиксировать тестовый переход</button>
+          <p class="hint" id="scanRes"></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="row sp" style="margin-top:26px">
+      <button class="btn ghost" id="wBack">Назад</button>
+      <button class="btn red" id="wNext">Далее</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ РЕДАКТОР QR (из карточки) ============ -->
+<div class="ov" id="o-qr">
+  <div class="modal" style="width:min(560px,100%)">
+    <div class="row sp">
+      <h2 id="qrModalTitle">QR листовки</h2>
+      <button class="x" data-close aria-label="Закрыть">×</button>
+    </div>
+    <p class="mute" style="margin:10px 0 14px">QR постоянный. Меняйте адрес назначения - напечатанные листовки продолжат работать.</p>
+    <div class="row" style="margin-bottom:16px">
+      <img id="qrModalImg" alt="QR" style="width:120px;height:120px;border:1px solid var(--line);border-radius:10px;padding:6px">
+      <div>
+        <div style="font-weight:700;font-size:13px">Ссылка в QR:</div>
+        <div id="qrModalLink" style="font-size:13px;word-break:break-all;margin:4px 0 10px;color:var(--red)"></div>
+        <button class="btn ghost sm" id="qrModalDownload">Скачать PNG</button>
+      </div>
+    </div>
+    <div class="fld">
+      <label>Адрес назначения (куда перенаправлять)</label>
+      <input class="in" id="qrTargetInput" placeholder="https://...">
+      <p class="hint">Перенаправление 302 без кеширования. Изменение записывается в историю с датой.</p>
+    </div>
+    <div class="row" style="margin-top:20px;justify-content:flex-end">
+      <button class="btn ghost" data-close>Отмена</button>
+      <button class="btn red" id="qrSaveTarget">Сохранить адрес</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ РАЗНИЦА ============ -->
+<div class="ov" id="o-diff">
+  <div class="modal">
+    <div class="row sp">
+      <div>
+        <h2>Разница</h2>
+        <p class="mute">Сравнение активных листовок</p>
+      </div>
+      <button class="x" data-close aria-label="Закрыть">×</button>
+    </div>
+
+    <div id="dEmpty" hidden style="margin-top:22px">
+      <div class="empty" style="padding:36px 20px">
+        <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom:10px;opacity:.6">
+          <path d="M3 3v18h18"/><path d="M8 16v5"/><path d="M12 13v8"/><path d="M16 16v5"/><path d="M20 18v3"/><path d="M3 11c6 0 5 -5 9 -5s3 5 9 5"/>
+        </svg>
+        <div style="font-weight:700;font-size:15px;color:var(--ink)" id="dEmptyTitle">Недостаточно активных листовок</div>
+        <p class="mute" style="margin:6px 0 18px;font-size:13px" id="dEmptySub">Для сравнения нужно минимум две активные листовки.</p>
+        <button class="btn red sm" id="dEmptyAdd">+ Добавить листовку</button>
+      </div>
+    </div>
+
+    <div id="dSetup" style="margin-top:20px">
+      <div style="margin-bottom:18px">
+        <div class="row sp" style="margin-bottom:8px">
+          <span style="font-size:13px;font-weight:700">Критерий оценки</span>
+          <span class="mute" style="font-size:12px" id="critDesc">Эффективность тиража в пересчёте на 100 шт.</span>
+        </div>
+        <select class="in" id="crit" hidden>
+          <option value="clicks">Количество переходов</option>
+          <option value="cpc">Стоимость перехода</option>
+          <option value="rate100" selected>Отклик на 100 экземпляров</option>
+        </select>
+        <div class="crit-seg" id="critList">
+          <div class="crit-thumb" id="critThumb" aria-hidden="true"></div>
+          <button type="button" class="crit-opt on" data-val="rate100" data-desc="Эффективность тиража в пересчёте на 100 шт.">Отклик на 100 шт.</button>
+          <button type="button" class="crit-opt" data-val="clicks" data-desc="Общее число сканирований за всё время">Переходы</button>
+          <button type="button" class="crit-opt" data-val="cpc" data-desc="Средняя цена одного перехода по бюджету">Цена перехода</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="row sp" style="margin-bottom:8px">
+          <span style="font-size:13px;font-weight:700">Активные листовки</span>
+          <span class="mute" style="font-size:12px" id="dPickCount"></span>
+        </div>
+        <div class="pick-list" id="picks"></div>
+      </div>
+
+      <div class="diff-foot">
+        <span class="mute" style="font-size:12.5px">Минимум 2 листовки для расчёта</span>
+        <button class="btn red" id="runDiff">Сравнить</button>
+      </div>
+    </div>
+
+    <div id="dRes" hidden style="margin-top:22px">
+      <div id="dResBody"></div>
+      <div class="row" style="margin-top:18px">
+        <button class="btn ghost sm" id="dBack">Изменить условия</button>
+        <button class="btn ghost sm" id="dExport">Выгрузить отчёт (CSV)</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ НАСТРОЙКИ ============ -->
+<div class="ov" id="o-cfg">
+  <div class="modal" style="width:min(480px,100%)">
+    <div class="row sp">
+      <h2>Настройки</h2>
+      <button class="x" data-close aria-label="Закрыть">×</button>
+    </div>
+    <div style="margin-top:20px">
+      <div class="cfg-row">
+        <div>
+          <div style="font-weight:700;font-size:14px">Тема интерфейса</div>
+          <div class="mute" style="font-size:12.5px">Переключает оформление правой области</div>
+        </div>
+        <div class="toggle-switch">
+          <label class="switch-label" title="Светлая / тёмная тема">
+            <input type="checkbox" class="checkbox" id="themeToggle">
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="fld" style="margin-top:16px">
+        <div class="row sp" style="margin-bottom:6px">
+          <label style="margin:0">Адрес сервера HitRate</label>
+          <span class="srv-state" id="srvStatus">Проверка...</span>
+        </div>
+        <input class="in" id="cfgApiUrl" placeholder="http://localhost:3000">
+        <p class="hint">Например: <code>http://localhost:3000</code> или <code>http://123.45.67.89:3000</code></p>
+      </div>
+      <div class="row" style="justify-content:flex-end;margin-top:20px">
+        <button class="btn ghost" data-close>Отмена</button>
+        <button class="btn red" id="cfgSave">Сохранить</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="ctx-menu" id="ctxMenu" hidden>
+  <button type="button" class="ctx-item" id="ctxOpen">
+    <svg viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+    <span>Открыть</span>
+  </button>
+  <button type="button" class="ctx-item danger" id="ctxDelete">
+    <svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+    <span>Удалить</span>
+  </button>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="formats.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
